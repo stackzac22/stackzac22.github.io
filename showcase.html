@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GhostGrid — showcase</title>
+<meta name="claude:search" content="A personal showcase website for GhostGrid, a self-taught builder offering tech help, security work, phone and Linux setups, and spa and hot tub service. It lists capabilities, featured builds like a local voice assistant and a home sensor grid, open-source contributions and links. Dark brown and gold portfolio style with a glowing node-map illustration.">
+<meta name="description" content="GhostGrid: local-first tech help, authorized security work, custom hardware builds and spa service. Capabilities, projects and open-source work in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#F4EEE2,#12100C);--panel:light-dark(#FBF7EF,#1B1811);--panel2:light-dark(#EFE7D7,#221E15);
+ --line:light-dark(#E2D7C2,#332C20);--ink:light-dark(#231D12,#F1EBDE);--dim:light-dark(#6B6049,#A99C82);
+ --gold:light-dark(#9A6413,#FFC24D);--goldsoft:light-dark(rgba(176,115,26,.12),rgba(255,194,77,.12));--good:light-dark(#3E8F49,#6BBF73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+h1,h2,h3,.brand{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1}
+.in{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .in{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--dim);text-decoration:none;padding:10px 10px;border-radius:8px;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel2)}
+.hero{background:radial-gradient(80% 60% at 70% 30%,var(--goldsoft),transparent 70%)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;padding-top:clamp(40px,7vw,88px);padding-bottom:clamp(40px,7vw,88px)}
+.hero h1{font-size:clamp(34px,5.4vw,54px);margin:0}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--dim);max-width:34em;margin:18px 0 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--gold)}
+.btn.p{background:var(--gold);color:var(--bg)}
+.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px}
+.facts b{display:block;font-family:"Space Grotesk",sans-serif;font-size:28px;color:var(--gold)}
+.facts span{color:var(--dim);font-size:14px}
+svg.grid{width:100%;height:auto;max-height:440px}
+.node{fill:var(--gold)}.link{stroke:var(--gold);stroke-opacity:.35;stroke-width:1.4}
+.ring{fill:none;stroke:var(--gold);stroke-opacity:.25}
+.pulse{animation:p 3.2s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes p{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(2.2)}}
+svg text{fill:var(--dim);font:12px Inter,sans-serif}
+section{padding:clamp(48px,7vw,84px) 0;border-top:1px solid var(--line)}
+section.alt{background:var(--panel2)}
+h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 10px}
+.sub{color:var(--dim);max-width:40em;margin:0 0 32px;font-size:17px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:20px;margin:0 0 10px}
+.card ul{margin:0;padding-left:18px;color:var(--dim)}
+.card li{margin:6px 0}
+.card p{margin:0;color:var(--dim)}
+.status{display:inline-block;margin-top:14px;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.status.live{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,var(--line))}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.feat .card{display:flex;flex-direction:column}
+.feat .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span,.chips span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+.feat .more{margin-top:auto;padding-top:14px}
+.pr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.big{background:var(--panel);border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));border-radius:16px;padding:24px}
+.big small{color:var(--gold);font-weight:600}
+.big h3{font-size:22px;margin:8px 0}
+.big p{color:var(--dim);margin:0}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.row em{font-style:normal;color:var(--dim);font-size:14px}
+.row b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.step b{color:var(--gold);font-family:"Space Grotesk",sans-serif}
+.step p{margin:0}
+.step p span{color:var(--dim)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.links a{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);min-height:44px}
+.links a b{display:block;color:var(--gold);font-family:"Space Grotesk",sans-serif;font-size:18px}
+.links a span{color:var(--dim);font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hero .in,.pr{grid-template-columns:minmax(0,1fr)}svg.grid{max-height:300px}.step{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <a class="brand" href="#top">Ghost<span>Grid</span></a>
+ <nav aria-label="Sections">
+  <a href="#capabilities">What I do</a><a href="#work">Work</a><a href="#opensource">Open source</a><a href="#toolbox">Toolbox</a><a href="#contact">Find me</a>
+ </nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="in">
+ <div>
+  <h1>Tech help, security and hands-on builds, done local and done right</h1>
+  <p class="lede">I fix, secure and build things: phones, computers, networks, custom radio gadgets and the hot tub out back. Self-taught from my first computer to a full homelab, and I keep your data on hardware you can point at.</p>
+  <div class="cta"><a class="btn p" href="#capabilities">See what I can do</a><a class="btn" href="https://stackzac22.github.io/">Read the build journal</a></div>
+  <div class="facts">
+   <div><b>9</b><span>tech services</span></div>
+   <div><b>11</b><span>original projects</span></div>
+   <div><b>2</b><span>upstream PRs merged</span></div>
+   <div><b>0</b><span>cloud services in my AI stack</span></div>
+  </div>
+ </div>
+ <svg class="grid" viewBox="0 0 520 440" role="img" aria-label="A map of hand-built nodes linked to one home hub">
+  <g id="lines"></g><g id="nodes"></g>
+ </svg>
+</div></div>
+
+<section id="capabilities"><div class="in">
+ <h2>What I can do for you</h2>
+ <p class="sub">Four kinds of work, one rule across all of them: I tell you straight what a thing does and doesn't do, and it runs private wherever it can.</p>
+ <div class="cols" id="caps"></div>
+</div></section>
+
+<section id="work" class="alt"><div class="in">
+ <h2>Things I've built</h2>
+ <p class="sub">Real builds on real hardware, written up honestly, walls and all. The full stories live in the build journal.</p>
+ <div class="feat" id="feat"></div>
+</div></section>
+
+<section id="opensource"><div class="in">
+ <h2>Open-source work</h2>
+ <p class="sub">I send fixes and features back to the tools I use, as @stackzac22 on GitHub.</p>
+ <div class="pr">
+  <div class="big">
+   <small>Merged into Ragnar · PR #551</small>
+   <h3>Remote ZAP daemon: run heavy scans from a small board</h3>
+   <p>Lets a low-RAM device drive an OWASP ZAP daemon on a stronger machine instead of starting ZAP locally, getting past the 7.5 GB RAM requirement on a 4 GB board. I run it on my own fleet: a 4 GB Pi 4B driving ZAP on a separate box over a mesh VPN.</p>
+  </div>
+  <div class="rows" id="prs"></div>
+ </div>
+</div></section>
+
+<section id="how" class="alt"><div class="in">
+ <h2>How I work</h2>
+ <p class="sub">The habits that came out of every build log.</p>
+ <div class="cols" id="how-cards"></div>
+</div></section>
+
+<section id="toolbox"><div class="in">
+ <h2>Toolbox</h2>
+ <p class="sub">What I work with day to day, software and hardware.</p>
+ <div class="chips" id="chips"></div>
+ <h3 style="font-size:22px;margin:40px 0 6px">How I got here</h3>
+ <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="contact" class="alt"><div class="in">
+ <h2>Find me</h2>
+ <p class="sub">Want a hand with something on this page? Reach out on any of these.</p>
+ <div class="links">
+  <a href="https://stackzac22.github.io/"><b>Build journal</b><span>Field notes and build logs</span></a>
+  <a href="https://github.com/stackzac22"><b>GitHub</b><span>Code, firmware and PRs</span></a>
+  <a href="https://x.com/stackzac22"><b>X</b><span>@stackzac22</span></a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="in"><span>GhostGrid · stackzac22.github.io</span><span>Local. Private. Honest.</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const caps=[
+ ['Security and recon',['Network scans: everything on your network counted, anything open or out of place flagged','Vulnerability reports in plain English, every finding checked by hand','OSINT research pulled into something you can read and use','Penetration testing on systems I am authorized to test']],
+ ['Phones and computers',['Phone help for any phone: setup, cleanup, moving your stuff over','Rooting plus a Termux toolkit that turns a phone into a pocket workstation','Kali NetHunter and NetHunter Pro installed and tuned','Reflash an old or Windows-tired computer to a clean, fast Linux']],
+ ['IT and remote help',['General IT: setup, fixes and getting your devices talking to each other','Private remote help over SSH or VNC, backed by my own local AI','Home Assistant, ESPHome and smart-home wiring','Tailscale mesh networking between your devices']],
+ ['Spa and hot tub service',['Remote and on-site diagnostics for hot tubs and spas','Leak hunting and control-pack faults','An old-school parts network for the hard-to-find stuff']]
+];
+document.getElementById('caps').innerHTML=caps.map(([t,l])=>`<div class="card"><h3>${esc(t)}</h3><ul>${l.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+
+const feat=[
+ ['Ragnar, a voice assistant that never leaves the house','Talk to it and it answers, and nothing you say touches the internet. A pyramid speaker hears me, a 7-billion-parameter model on an old phone thinks, and a local voice answers. Wired into Home Assistant with 15 entities and 4 automations.',['Whisper','Qwen 7B','Piper','Home Assistant'],'Being rebuilt end to end','https://stackzac22.github.io/buildlog-10-ragnar-meets-home-assistant.html'],
+ ['The Ghost Grid','A constellation of hand-built sensors that listen to the wireless world around one house: 2.4 GHz and 5 GHz Wi-Fi plus a long-range radio mesh, all reporting to one hub that speaks out loud.',['ESP32','LoRa mesh','Wi-Fi sensing'],'Live','https://stackzac22.github.io/ghost-grid.html'],
+ ['Auditing my own AI auditor','Before trusting a local AI on pentest work, I gave it a test: six analyst tasks, two models, one honest scorecard. It caught a fake CVE, and it also invented two nmap scripts. Verdict: an accelerator, never an authority.',['Qwen 7B vs 3B','nmap','NVD'],'Done','https://stackzac22.github.io/'],
+ ['Cloud vs local AI benchmark','My whole model ladder (1.5B, 3B, 7B, no GPU) against a frontier cloud model on the same four prompts, timed and graded. Cloud for the work that matters, local for the always-on house voice and anything private.',['Benchmarks','Ollama','ARM and x86'],'Done','https://stackzac22.github.io/buildlog-05-cloud-vs-local.html'],
+ ['Mobile pentest phones','A OnePlus 6T rooted and degoogled into a pentest rig running NetHunter Pro and LineageOS, with Wi-Fi patched for monitor mode and injection, then actually tested. Old Nexus phones joined the fleet too.',['NetHunter Pro','LineageOS','Root'],'Live',''],
+ ['Wardriving and counter-surveillance rigs','ESP32 "cheap yellow display" boards flashed with Marauder, Bruce, GhostESP and HaleHound, SquachWatch surveillance detection, and Kismet with an RTL-SDR on a Pi Zero 2W.',['CYD','Kismet','RTL-SDR'],'Live',''],
+ ['Cornhole Sentinel','Teaching the boards to keep score: a millimetre-wave radar feels the bag land and a camera confirms in-the-hole versus on-the-board. One node live and reading radar.',['LD2420 mmWave','ESP32-C5','ESPHome'],'Building','https://stackzac22.github.io/']
+];
+document.getElementById('feat').innerHTML=feat.map(([t,d,tags,s,u])=>`<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="tags">${tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div><span class="status${s==='Live'?' live':''}">${esc(s)}</span></div>${u?`<div class="more"><a href="${esc(u)}">Read the write-up</a></div>`:''}</div>`).join('');
+
+const prs=[
+ ['Ragnar #551','Remote ZAP daemon','Merged'],
+ ['RaspyJack #1','Live activity feed on the web dashboard','Merged'],
+ ['RaspyJack #103','Fix payload updater reporting renames as failed','Open'],
+ ['Ragnar #556','Any OpenAI-compatible model server (Ollama, LM Studio, vLLM)','Closed']
+];
+document.getElementById('prs').innerHTML=prs.map(([a,b,c])=>`<div class="row"><span><b>${esc(a)}</b><br><em>${esc(b)}</em></span><span class="status${c==='Merged'?' live':''}" style="margin:0">${esc(c)}</span></div>`).join('');
+
+const how=[
+ ['Local first','Your data stays on hardware you own wherever it can. My own AI runs at home, not in someone else\'s cloud.'],
+ ['Verify everything','Every command and every CVE gets checked against the source before it touches your system or your report.'],
+ ['Authorized only','Security testing happens on my own gear or with written permission from the owner. No exceptions.'],
+ ['Plain English','You get what\'s wrong, why it matters and how to fix it, without the jargon.']
+];
+document.getElementById('how-cards').innerHTML=how.map(([t,d])=>`<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+
+const chips=['Linux','Kali','ssh / vnc','systemd','Tailscale','Home Assistant','ESPHome','Ollama','Whisper','Piper','nmap','OWASP ZAP','Kismet','Meshtastic','NetHunter Pro','LineageOS','Termux','ESP32 / ESP-IDF','Raspberry Pi','M5Stack','LilyGo','RTL-SDR','CC1101','3D printing','Spa control packs'];
+document.getElementById('chips').innerHTML=chips.map(c=>`<span>${esc(c)}</span>`).join('');
+
+const steps=[
+ ['First computer','A Gen-4 ThinkPad X1 that wouldn\'t run Windows 11. I started from zero.'],
+ ['Bare metal','Wiped it and flashed Kali. ssh, sudo and reading errors instead of panicking all clicked here.'],
+ ['The spark','A tiny M5Stack ESP32, then every capable board I could find, learned by breaking them.'],
+ ['Going mobile','Rooted and degoogled phones into pentest rigs with monitor mode and injection.'],
+ ['The homelab','A local voice AI, a sensor grid, a mesh VPN and upstream PRs to the tools I use.']
+];
+document.getElementById('steps').innerHTML=steps.map(([a,b])=>`<div class="step"><b>${esc(a)}</b><p><span>${esc(b)}</span></p></div>`).join('');
+
+const N=[[260,220,'hub',9],[90,90,'Wi-Fi 2.4',6],[430,80,'Wi-Fi 5',6],[470,250,'LoRa mesh',6],[400,390,'voice',6],[120,380,'radar',6],[50,240,'camera',6],[250,50,'SDR',5],[330,300,'',4],[170,160,'',4],[360,160,'',4]];
+const L=[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[1,9],[2,10],[3,8],[1,7],[2,7]];
+document.getElementById('lines').innerHTML=L.map(([a,b])=>`<line class="link" x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}"/>`).join('')+'<circle class="ring" cx="260" cy="220" r="120"/><circle class="ring" cx="260" cy="220" r="200"/>';
+document.getElementById('nodes').innerHTML=N.map(([x,y,t,r],i)=>`<circle class="node pulse" cx="${x}" cy="${y}" r="${r}" style="animation-delay:${i*.3}s;opacity:.0"/><circle class="node" cx="${x}" cy="${y}" r="${r}"/>${t?`<text x="${x}" y="${y+r+16}" text-anchor="middle">${t}</text>`:''}`).join('');
+}
+</script>
+</body>
+</html>
